@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuySell BD</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f5;
+  color: #222;
+}
+
+header {
+  background: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #16834a;
+}
+
+.logo span {
+  color: #f28c28;
+}
+
+nav {
+  background: #16834a;
+  padding: 14px;
+  color: white;
+  text-align: center;
+}
+
+.hero {
+  background: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  color: #16834a;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  margin-bottom: 20px;
+}
+
+.search {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+}
+
+.search input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+.search button {
+  background: #f28c28;
+  border: none;
+  padding: 12px 18px;
+  color: white;
+}
+
+.container {
+  padding: 20px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.category {
+  background: white;
+  padding: 18px 5px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 15px;
+}
+
+.product .placeholder {
+  height: 130px;
+  background: #e8eee9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+}
+
+.product h3 {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.price {
+  color: #16834a;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+footer {
+  background: #16834a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.sell {
+  background: #f28c28;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BuySell <span>BD</span></div>
+  <button class="sell">বিক্রি করুন</button>
+</header>
+
+<nav>
+  হোম | ক্যাটাগরি | লগইন | নিবন্ধন
+</nav>
+
+<section class="hero">
+  <h1>BuySell BD-তে স্বাগতম</h1>
+  <p>আপনার পছন্দের পণ্য খুঁজুন অথবা বিক্রি করুন</p>
+
+  <div class="search">
+    <input type="text" placeholder="কী খুঁজছেন?">
+    <button>খুঁজুন</button>
+  </div>
+</section>
+
+<section class="container">
+  <h2>ক্যাটাগরি</h2>
+
+  <div class="categories">
+    <div class="category">📱<br>মোবাইল</div>
+    <div class="category">💻<br>কম্পিউটার</div>
+    <div class="category">🚗<br>গাড়ি</div>
+    <div class="category">🏠<br>বাসা</div>
+    <div class="category">👕<br>ফ্যাশন</div>
+    <div class="category">🛋️<br>অন্যান্য</div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>সাম্প্রতিক পণ্য</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="placeholder">📱</div>
+      <h3>স্মার্টফোন</h3>
+      <div class="price">৳ ১২,০০০</div>
+    </div>
+
+    <div class="product">
+      <div class="placeholder">💻</div>
+      <h3>ল্যাপটপ</h3>
+      <div class="price">৳ ২৫,০০০</div>
+    </div>
+
+    <div class="product">
+      <div class="placeholder">🚲</div>
+      <h3>সাইকেল</h3>
+      <div class="price">৳ ৫,০০০</div>
+    </div>
+
+    <div class="product">
+      <div class="placeholder">🪑</div>
+      <h3>আসবাবপত্র</h3>
+      <div class="price">৳ ৩,০০০</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>BuySell BD</p>
+  <p>বাংলাদেশের অনলাইন কেনাবেচার প্ল্যাটফর্ম</p>
+</footer>
+
+</body>
+</html>
