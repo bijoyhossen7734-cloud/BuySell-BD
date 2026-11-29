@@ -248,6 +248,9 @@ footer p{color:#d4e3d9;font-size:13px}
  <input id="loginPassword" type="password" autocomplete="current-password">
  <button class="primary" id="loginButton" onclick="loginUser()" data-bn="লগইন করুন" data-en="Login">লগইন করুন</button>
  <p id="loginMessage" class="message"></p>
+  <button class="secondary" onclick="googleLogin()" style="width:100%">
+  🌐 Continue with Google
+</button>
  <button class="secondary" onclick="showSection('register')" data-bn="নতুন অ্যাকাউন্ট তৈরি করুন" data-en="Create new account">নতুন অ্যাকাউন্ট তৈরি করুন</button>
 </section>
 
@@ -423,7 +426,20 @@ async function registerUser(){
     button.disabled = false;
   }
 }
+/* Google Login */
+async function googleLogin(){
+  const {error} = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
 
+  if(error){
+    document.getElementById("loginMessage").textContent =
+      "Google Login সমস্যা: " + error.message;
+  }
+}
 /* Login */
 async function loginUser(){
   const email = document.getElementById("loginEmail").value.trim();
