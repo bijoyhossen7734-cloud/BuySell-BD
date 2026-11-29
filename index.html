@@ -218,6 +218,19 @@ footer {
   <p>BuySell BD</p>
   <p>বাংলাদেশের অনলাইন কেনাবেচার প্ল্যাটফর্ম</p>
 </footer>
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://gykxfvxlgqhncyyhlppu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_RgrVzw297FzI2-PU0khRyw_5G8O6mVL";
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("BuySell BD connected to Supabase!");
+</script>
 </body>
-</html>
+  </html>
