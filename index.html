@@ -2,964 +2,183 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>BuySell BD - কেনাবেচার সহজ ঠিকানা</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --green:#168a45;
-  --dark:#126b38;
-  --light:#eaf6ee;
-  --orange:#f59b23;
-  --text:#252525;
-  --muted:#777;
-  --border:#e8e8e8;
-  --bg:#f5f6f5;
+ --green:#168a45;--dark:#126b38;--light:#eaf6ee;
+ --orange:#f59b23;--text:#252525;--muted:#777;
+ --border:#e8e8e8;--bg:#f5f6f5
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
-
-.topbar{
-  background:#fff;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.top-inner{
-  max-width:1150px;
-  margin:auto;
-  padding:13px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.logo{
-  font-size:26px;
-  font-weight:800;
-  color:var(--green);
-  white-space:nowrap;
-}
-
+.topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.top-inner{max-width:1150px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:26px;font-weight:800;color:var(--green);white-space:nowrap}
 .logo span{color:var(--orange)}
-
-.nav{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.nav button{
-  border:0;
-  background:transparent;
-  padding:10px 13px;
-  border-radius:7px;
-  color:#333;
-  font-weight:600;
-}
-
-.nav button:hover{
-  background:var(--light);
-  color:var(--green);
-}
-
-.nav .sell-btn{
-  background:var(--orange);
-  color:white;
-}
-
-.nav .sell-btn:hover{background:#df8615;color:white}
-
-.container{
-  max-width:1150px;
-  margin:auto;
-  padding:20px 18px;
-}
-
-.hero{
-  background:linear-gradient(120deg,#e6f5e9,#f8fbf8);
-  border-radius:13px;
-  padding:35px 20px;
-  text-align:center;
-  margin-bottom:22px;
-}
-
-.hero h1{
-  margin:0 0 10px;
-  font-size:30px;
-  color:#176d39;
-}
-
-.hero p{
-  color:#666;
-  margin:0 0 22px;
-}
-
-.search-box{
-  max-width:680px;
-  margin:auto;
-  display:flex;
-  background:white;
-  padding:6px;
-  border-radius:9px;
-  box-shadow:0 3px 15px #00000012;
-}
-
-.search-box input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:none;
-  padding:12px;
-  font-size:16px;
-}
-
-.search-box button{
-  border:0;
-  background:var(--green);
-  color:white;
-  padding:0 23px;
-  border-radius:7px;
-  font-weight:bold;
-}
-
-.section{
-  background:white;
-  padding:20px;
-  border-radius:11px;
-  margin-bottom:20px;
-  border:1px solid #eeeeee;
-}
-
-.section-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:0 0 17px;
-}
-
-.section-title h2{
-  font-size:21px;
-  margin:0;
-}
-
-.categories{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:12px;
-}
-
-.category{
-  border:1px solid var(--border);
-  background:#fff;
-  padding:17px 7px;
-  border-radius:9px;
-  color:#444;
-  font-weight:600;
-  transition:.2s;
-}
-
-.category:hover,.category.active{
-  background:var(--light);
-  border-color:#a9d9b7;
-  color:var(--green);
-}
-
-.category-icon{
-  display:block;
-  font-size:27px;
-  margin-bottom:8px;
-}
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-}
-
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  overflow:hidden;
-  transition:.2s;
-  min-width:0;
-}
-
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 7px 20px #00000012;
-}
-
-.card-image{
-  height:175px;
-  background:#f0f2f0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-
-.card-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.no-image{
-  color:#999;
-  font-size:42px;
-}
-
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;padding:10px 12px;border-radius:7px;font-weight:600}
+.nav button:hover{background:var(--light);color:var(--green)}
+.nav .sell-btn{background:var(--orange);color:white}
+.container{max-width:1150px;margin:auto;padding:20px 18px}
+.hero{background:linear-gradient(120deg,#e6f5e9,#f8fbf8);border-radius:13px;padding:35px 20px;text-align:center;margin-bottom:22px}
+.hero h1{margin:0 0 10px;font-size:30px;color:#176d39}
+.hero p{color:#666;margin:0 0 22px}
+.search-box{max-width:680px;margin:auto;display:flex;background:white;padding:6px;border-radius:9px}
+.search-box input{flex:1;min-width:0;border:0;outline:none;padding:12px}
+.search-box button{border:0;background:var(--green);color:white;padding:0 20px;border-radius:7px}
+.section{background:white;padding:20px;border-radius:11px;margin-bottom:20px;border:1px solid #eee}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section-title h2{font-size:21px;margin:0}
+.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.category{border:1px solid var(--border);background:#fff;padding:15px 5px;border-radius:9px;font-weight:600}
+.category.active,.category:hover{background:var(--light);border-color:#a9d9b7;color:var(--green)}
+.category-icon{display:block;font-size:27px;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;min-width:0}
+.card-image{height:175px;background:#f0f2f0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover}
+.no-image{font-size:42px;color:#999}
 .info{padding:13px}
-
-.info h3{
-  font-size:16px;
-  margin:0 0 8px;
-  line-height:1.5;
-  min-height:42px;
-  overflow-wrap:anywhere;
-}
-
-.product-category{
-  color:var(--muted);
-  font-size:13px;
-  margin:0 0 8px;
-}
-
-.price{
-  color:var(--green);
-  font-size:20px;
-  font-weight:800;
-  margin:0 0 9px;
-}
-
-.description{
-  color:#666;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.contact{
-  display:block;
-  text-align:center;
-  text-decoration:none;
-  background:var(--green);
-  color:white;
-  padding:11px;
-  margin-top:12px;
-  border-radius:7px;
-  font-weight:bold;
-}
-
-.contact:hover{background:var(--dark)}
-
+.info h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.product-category,.description{color:#777;font-size:13px}
+.price{color:var(--green);font-size:20px;font-weight:800;margin:8px 0}
+.description{line-height:1.5;overflow-wrap:anywhere}
+.contact{display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:11px;margin:12px;border-radius:7px;font-weight:bold}
 .hidden{display:none!important}
-
-.form-section{
-  max-width:600px;
-  margin:25px auto;
-}
-
-.form-section h2{
-  margin-top:0;
-  color:var(--green);
-}
-
+.form-section{max-width:600px;margin:25px auto}
+.form-section h2{margin-top:0;color:var(--green)}
 .form-section p{color:#666}
-
-input,textarea,select{
-  width:100%;
-  padding:13px;
-  margin:7px 0 13px;
-  border:1px solid #ddd;
-  border-radius:7px;
-  background:white;
-  outline:none;
-}
-
-input:focus,textarea:focus,select:focus{
-  border-color:var(--green);
-  box-shadow:0 0 0 2px #168a4515;
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-.primary{
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:7px;
-  background:var(--green);
-  color:white;
-  font-weight:bold;
-  font-size:16px;
-}
-
-.primary:hover{background:var(--dark)}
-
-.secondary{
-  padding:11px 16px;
-  border:1px solid #ddd;
-  border-radius:7px;
-  background:white;
-  margin-top:10px;
-}
-
-.message{
-  font-size:14px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
-
-footer{
-  background:#173d29;
-  color:white;
-  padding:30px 18px;
-  text-align:center;
-  margin-top:35px;
-}
-
-footer h2{margin:0 0 10px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ddd;border-radius:7px;background:white}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;padding:13px;border:0;border-radius:7px;background:var(--green);color:white;font-weight:bold}
+.secondary{padding:11px 16px;border:1px solid #ddd;border-radius:7px;background:white;margin-top:10px}
+.message{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:#777}
+footer{background:#173d29;color:white;padding:30px 18px;text-align:center;margin-top:35px}
 footer p{color:#d8e5dc;font-size:14px}
-
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:30px 10px;
-  color:#777;
-}
-
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
+button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:850px){
-  .categories{grid-template-columns:repeat(4,1fr)}
-  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .categories{grid-template-columns:repeat(4,1fr)}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
 @media(max-width:600px){
-  .top-inner{
-    flex-direction:column;
-    align-items:stretch;
-    gap:8px;
-  }
-
-  .logo{text-align:center}
-
-  .nav{
-    justify-content:center;
-    gap:3px;
-  }
-
-  .nav button{
-    padding:9px 10px;
-    font-size:13px;
-  }
-
-  .container{padding:13px 10px}
-
-  .hero{padding:27px 12px}
-
-  .hero h1{font-size:23px}
-
-  .search-box button{padding:0 14px}
-
-  .section{padding:14px}
-
-  .categories{grid-template-columns:repeat(3,1fr);gap:8px}
-
-  .category{font-size:13px;padding:13px 4px}
-
-  .category-icon{font-size:23px}
-
-  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
-  .card-image{height:135px}
-
-  .info{padding:10px}
-
-  .info h3{font-size:14px;min-height:40px}
-
-  .price{font-size:17px}
+ .top-inner{flex-direction:column;gap:8px}
+ .logo{text-align:center}
+ .nav{justify-content:center}
+ .nav button{padding:9px 8px;font-size:13px}
+ .container{padding:13px 10px}
+ .hero{padding:27px 12px}
+ .hero h1{font-size:23px}
+ .section{padding:14px}
+ .categories{grid-template-columns:repeat(3,1fr);gap:8px}
+ .category{font-size:13px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card-image{height:135px}
+ .info{padding:10px}
+ .info h3{font-size:14px}
+ .price{font-size:17px}
 }
-
-@media(max-width:350px){
-  .products{grid-template-columns:1fr}
-}
+@media(max-width:350px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
 <header class="topbar">
-  <div class="top-inner">
-    <div class="logo">BuySell <span>BD</span></div>
-
-    <nav class="nav">
-      <button onclick="showSection('home')">হোম</button>
-      <button onclick="showSection('login')">লগইন</button>
-      <button onclick="showSection('register')">অ্যাকাউন্ট</button>
-      <button class="sell-btn" onclick="showSection('sell')">+ বিক্রি করুন</button>
-    </nav>
-  </div>
+ <div class="top-inner">
+  <div class="logo">BuySell <span>BD</span></div>
+  <nav class="nav">
+   <button onclick="showSection('home')">হোম</button>
+   <button id="loginNav" onclick="showSection('login')">লগইন</button>
+   <button id="registerNav" onclick="showSection('register')">অ্যাকাউন্ট</button>
+   <button id="accountNav" class="hidden" onclick="showSection('account')">আমার অ্যাকাউন্ট</button>
+   <button class="sell-btn" onclick="openSell()">+ বিক্রি করুন</button>
+  </nav>
+ </div>
 </header>
 
 <main class="container">
 
 <section id="home">
-
-  <div class="hero">
-    <h1>কেনাবেচা হোক আরও সহজ</h1>
-    <p>আপনার প্রয়োজনীয় পণ্য খুঁজুন BuySell BD-তে</p>
-
-    <div class="search-box">
-      <input
-        id="search"
-        type="search"
-        placeholder="কী খুঁজছেন? যেমন মোবাইল, ল্যাপটপ..."
-        oninput="loadProducts()"
-      >
-      <button onclick="loadProducts()">খুঁজুন</button>
-    </div>
+ <div class="hero">
+  <h1>কেনাবেচা হোক আরও সহজ</h1>
+  <p>আপনার প্রয়োজনীয় পণ্য খুঁজুন BuySell BD-তে</p>
+  <div class="search-box">
+   <input id="search" type="search" placeholder="কী খুঁজছেন?" oninput="loadProducts()">
+   <button onclick="loadProducts()">খুঁজুন</button>
   </div>
+ </div>
 
-  <div class="section">
-    <div class="section-title">
-      <h2>ক্যাটাগরি</h2>
-    </div>
-
-    <div class="categories">
-      <button class="category active" onclick="chooseCategory('সব',this)">
-        <span class="category-icon">🛍️</span>সব পণ্য
-      </button>
-
-      <button class="category" onclick="chooseCategory('মোবাইল',this)">
-        <span class="category-icon">📱</span>মোবাইল
-      </button>
-
-      <button class="category" onclick="chooseCategory('কম্পিউটার',this)">
-        <span class="category-icon">💻</span>কম্পিউটার
-      </button>
-
-      <button class="category" onclick="chooseCategory('গাড়ি',this)">
-        <span class="category-icon">🚗</span>গাড়ি
-      </button>
-
-      <button class="category" onclick="chooseCategory('বাসা',this)">
-        <span class="category-icon">🏠</span>বাসা
-      </button>
-
-      <button class="category" onclick="chooseCategory('ফ্যাশন',this)">
-        <span class="category-icon">👕</span>ফ্যাশন
-      </button>
-
-      <button class="category" onclick="chooseCategory('অন্যান্য',this)">
-        <span class="category-icon">📦</span>অন্যান্য
-      </button>
-    </div>
+ <div class="section">
+  <div class="section-title"><h2>ক্যাটাগরি</h2></div>
+  <div class="categories">
+   <button class="category active" onclick="chooseCategory('সব',this)"><span class="category-icon">🛍️</span>সব পণ্য</button>
+   <button class="category" onclick="chooseCategory('মোবাইল',this)"><span class="category-icon">📱</span>মোবাইল</button>
+   <button class="category" onclick="chooseCategory('কম্পিউটার',this)"><span class="category-icon">💻</span>কম্পিউটার</button>
+   <button class="category" onclick="chooseCategory('গাড়ি',this)"><span class="category-icon">🚗</span>গাড়ি</button>
+   <button class="category" onclick="chooseCategory('বাসা',this)"><span class="category-icon">🏠</span>বাসা</button>
+   <button class="category" onclick="chooseCategory('ফ্যাশন',this)"><span class="category-icon">👕</span>ফ্যাশন</button>
+   <button class="category" onclick="chooseCategory('অন্যান্য',this)"><span class="category-icon">📦</span>অন্যান্য</button>
   </div>
+ </div>
 
-  <div class="section">
-    <div class="section-title">
-      <h2>সাম্প্রতিক বিজ্ঞাপন</h2>
-    </div>
-
-    <div id="products" class="products">
-      <p class="empty">পণ্য লোড হচ্ছে...</p>
-    </div>
-  </div>
-
+ <div class="section">
+  <div class="section-title"><h2>সাম্প্রতিক বিজ্ঞাপন</h2></div>
+  <div id="products" class="products"><p class="empty">পণ্য লোড হচ্ছে...</p></div>
+ </div>
 </section>
 
 <section id="register" class="section form-section hidden">
-  <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
-  <p>BuySell BD-তে পণ্য কেনাবেচা শুরু করুন।</p>
-
-  <label for="regEmail">ইমেইল</label>
-  <input id="regEmail" type="email" placeholder="আপনার ইমেইল">
-
-  <label for="regPassword">পাসওয়ার্ড</label>
-  <input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-
-  <button class="primary" id="registerButton" onclick="registerUser()">
-    রেজিস্ট্রেশন করুন
-  </button>
-
-  <p id="regMessage" class="message"></p>
+ <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+ <p>BuySell BD-তে পণ্য কেনাবেচা শুরু করুন।</p>
+ <label>ইমেইল</label>
+ <input id="regEmail" type="email" placeholder="আপনার ইমেইল">
+ <label>পাসওয়ার্ড</label>
+ <input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+ <button class="primary" id="registerButton" onclick="registerUser()">রেজিস্ট্রেশন করুন</button>
+ <p id="regMessage" class="message"></p>
+ <button class="secondary" onclick="showSection('login')">আগে অ্যাকাউন্ট আছে? লগইন করুন</button>
 </section>
 
 <section id="login" class="section form-section hidden">
-  <h2>আপনার অ্যাকাউন্টে লগইন করুন</h2>
+ <h2>লগইন করুন</h2>
+ <label>ইমেইল</label>
+ <input id="loginEmail" type="email" placeholder="আপনার ইমেইল">
+ <label>পাসওয়ার্ড</label>
+ <input id="loginPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
+ <button class="primary" id="loginButton" onclick="loginUser()">লগইন করুন</button>
+ <p id="loginMessage" class="message"></p>
+ <button class="secondary" onclick="showSection('register')">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+</section>
 
-  <label for="loginEmail">ইমেইল</label>
-  <input id="loginEmail" type="email" placeholder="আপনার ইমেইল">
-
-  <label for="loginPassword">পাসওয়ার্ড</label>
-  <input id="loginPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
-
-  <button class="primary" id="loginButton" onclick="loginUser()">
-    লগইন করুন
-  </button>
-
-  <button class="secondary" onclick="logoutUser()">লগআউট</button>
-
-  <p id="loginMessage" class="message"></p>
+<section id="account" class="section form-section hidden">
+ <h2>আমার অ্যাকাউন্ট</h2>
+ <p>লগইন করা ইমেইল:</p>
+ <p id="accountEmail" class="message"></p>
+ <button class="primary" onclick="openSell()">পণ্য বিক্রি করুন</button>
+ <button class="secondary" onclick="logoutUser()">লগআউট</button>
+ <p id="accountMessage" class="message"></p>
 </section>
 
 <section id="sell" class="section form-section hidden">
-  <h2>আপনার পণ্য বিক্রি করুন</h2>
-  <p>বিজ্ঞাপন দিতে আপনার অ্যাকাউন্টে লগইন করুন।</p>
-
-  <label for="productName">পণ্যের নাম</label>
-  <input id="productName" maxlength="100" placeholder="পণ্যের নাম লিখুন">
-
-  <label for="productCategory">ক্যাটাগরি</label>
-  <select id="productCategory">
-    <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-    <option>মোবাইল</option>
-    <option>কম্পিউটার</option>
-    <option>গাড়ি</option>
-    <option>বাসা</option>
-    <option>ফ্যাশন</option>
-    <option>অন্যান্য</option>
-  </select>
-
-  <label for="productPrice">দাম (টাকা)</label>
-  <input id="productPrice" type="number" min="1" step="0.01" placeholder="পণ্যের দাম">
-
-  <label for="productPhone">যোগাযোগের নম্বর</label>
-  <input id="productPhone" type="tel" maxlength="16" placeholder="যোগাযোগের নম্বর">
-
-  <label for="productDescription">পণ্যের বিবরণ</label>
-  <textarea id="productDescription" maxlength="2000" placeholder="পণ্য সম্পর্কে বিস্তারিত লিখুন"></textarea>
-
-  <label for="productImage">পণ্যের ছবি</label>
-  <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
-
-  <button class="primary" id="postButton" onclick="postProduct()">
-    বিজ্ঞাপন পোস্ট করুন
-  </button>
-
-  <p id="postMessage" class="message"></p>
-</section>
-
-</main>
-
-<footer>
-  <h2>BuySell BD</h2>
-  <p>বাংলাদেশের অনলাইন কেনাবেচার প্ল্যাটফর্ম</p>
-  <p>© 2026 BuySell BD — সর্বস্বত্ব সংরক্ষিত</p>
-</footer>
-
-<script>
-const SUPABASE_URL = "https://gykxfvxlgqhncyyhlppu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_RgrVzw297FzI2-PU0khRyw_5G8O6mVL";
-
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let selectedCategory = "সব";
-
-function showSection(sectionId){
-  document.querySelectorAll("main section").forEach(section=>{
-    section.classList.add("hidden");
-  });
-
-  document.getElementById(sectionId).classList.remove("hidden");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
-  if(sectionId === "home"){
-    loadProducts();
-  }
-}
-
-function chooseCategory(category,button){
-  selectedCategory = category;
-
-  document.querySelectorAll(".categories button").forEach(btn=>{
-    btn.classList.remove("active");
-  });
-
-  button.classList.add("active");
-
-  loadProducts();
-}
-
-async function registerUser(){
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const message = document.getElementById("regMessage");
-  const button = document.getElementById("registerButton");
-
-  if(!email || !email.includes("@")){
-    message.textContent = "সঠিক ইমেইল লিখুন।";
-    return;
-  }
-
-  if(password.length < 6){
-    message.textContent = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "রেজিস্ট্রেশন হচ্ছে...";
-
-  try{
-    const {data,error} = await supabaseClient.auth.signUp({
-      email,
-      password
-    });
-
-    if(error){
-      message.textContent = "রেজিস্ট্রেশন হয়নি: " + error.message;
-      return;
-    }
-
-    message.textContent = data.session
-      ? "রেজিস্ট্রেশন সফল হয়েছে।"
-      : "রেজিস্ট্রেশন অনুরোধ সফল। ইমেইল যাচাই করতে হতে পারে।";
-
-  }catch(error){
-    message.textContent = "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-  }finally{
-    button.disabled = false;
-  }
-}
-
-async function loginUser(){
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("loginMessage");
-  const button = document.getElementById("loginButton");
-
-  if(!email || !password){
-    message.textContent = "ইমেইল ও পাসওয়ার্ড লিখুন।";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "লগইন হচ্ছে...";
-
-  try{
-    const {error} = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    message.textContent = error
-      ? "লগইন হয়নি: " + error.message
-      : "লগইন সফল হয়েছে।";
-
-  }catch(error){
-    message.textContent = "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-  }finally{
-    button.disabled = false;
-  }
-}
-
-async function logoutUser(){
-  const message = document.getElementById("loginMessage");
-
-  const {error} = await supabaseClient.auth.signOut();
-
-  message.textContent = error
-    ? "লগআউট হয়নি: " + error.message
-    : "লগআউট সম্পন্ন হয়েছে।";
-}
-
-function validPhone(phone){
-  const cleaned = phone.replace(/[\s-]/g,"");
-  return /^\+?[0-9]{10,14}$/.test(cleaned);
-}
-
-async function postProduct(){
-  const message = document.getElementById("postMessage");
-  const button = document.getElementById("postButton");
-
-  if(button.disabled) return;
-
-  button.disabled = true;
-  message.textContent = "পোস্ট করা হচ্ছে...";
-
-  let uploadedFilePath = null;
-
-  try{
-    const {data:{user},error:userError} =
-      await supabaseClient.auth.getUser();
-
-    if(userError || !user){
-      message.textContent = "পণ্য পোস্ট করতে আগে লগইন করুন।";
-      return;
-    }
-
-    const name = document.getElementById("productName").value.trim();
-    const category = document.getElementById("productCategory").value;
-    const price = Number(document.getElementById("productPrice").value);
-    const phone = document.getElementById("productPhone").value.trim();
-    const description = document.getElementById("productDescription").value.trim();
-    const file = document.getElementById("productImage").files[0];
-
-    if(!name || !category || !phone){
-      message.textContent = "নাম, ক্যাটাগরি ও ফোন নম্বর পূরণ করুন।";
-      return;
-    }
-
-    if(!Number.isFinite(price) || price <= 0){
-      message.textContent = "সঠিক দাম লিখুন।";
-      return;
-    }
-
-    if(!validPhone(phone)){
-      message.textContent = "সঠিক ফোন নম্বর লিখুন।";
-      return;
-    }
-
-    if(file){
-      const allowedTypes = ["image/jpeg","image/png","image/webp"];
-
-      if(!allowedTypes.includes(file.type)){
-        message.textContent = "শুধু JPG, PNG অথবা WebP ছবি দেওয়া যাবে।";
-        return;
-      }
-
-      if(file.size > 5 * 1024 * 1024){
-        message.textContent = "ছবির আকার ৫ MB-এর বেশি হতে পারবে না।";
-        return;
-      }
-    }
-
-    let imageUrl = null;
-
-    if(file){
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-      uploadedFilePath = user.id + "/" + Date.now() + "_" + safeName;
-
-      const {error:uploadError} = await supabaseClient.storage
-        .from("product-images")
-        .upload(uploadedFilePath,file,{
-          contentType:file.type,
-          upsert:false
-        });
-
-      if(uploadError){
-        message.textContent = "ছবি আপলোড হয়নি: " + uploadError.message;
-        return;
-      }
-
-      const {data:urlData} = supabaseClient.storage
-        .from("product-images")
-        .getPublicUrl(uploadedFilePath);
-
-      imageUrl = urlData.publicUrl;
-    }
-
-    const {error:insertError} = await supabaseClient
-      .from("products")
-      .insert({
-        user_id:user.id,
-        name,
-        category,
-        price,
-        phone,
-        description,
-        image_url:imageUrl
-      });
-
-    if(insertError){
-      if(uploadedFilePath){
-        const {error:removeError} = await supabaseClient.storage
-          .from("product-images")
-          .remove([uploadedFilePath]);
-
-        if(removeError){
-          console.error(removeError.message);
-        }
-      }
-
-      uploadedFilePath = null;
-      message.textContent = "পণ্য পোস্ট হয়নি: " + insertError.message;
-      return;
-    }
-
-    uploadedFilePath = null;
-    message.textContent = "পণ্য সফলভাবে পোস্ট হয়েছে।";
-
-    document.getElementById("productName").value = "";
-    document.getElementById("productCategory").value = "";
-    document.getElementById("productPrice").value = "";
-    document.getElementById("productPhone").value = "";
-    document.getElementById("productDescription").value = "";
-    document.getElementById("productImage").value = "";
-
-    selectedCategory = "সব";
-
-    document.querySelectorAll(".categories button").forEach(btn=>{
-      btn.classList.remove("active");
-    });
-
-    document.querySelector(".categories button").classList.add("active");
-
-    showSection("home");
-
-  }catch(error){
-    console.error(error);
-    message.textContent = "একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-  }finally{
-    button.disabled = false;
-  }
-}
-
-async function loadProducts(){
-  const container = document.getElementById("products");
-
-  if(!container) return;
-
-  container.replaceChildren();
-
-  const loading = document.createElement("p");
-  loading.className = "empty";
-  loading.textContent = "পণ্য খোঁজা হচ্ছে...";
-  container.appendChild(loading);
-
-  try{
-    let query = supabaseClient
-      .from("products")
-      .select("id,name,category,price,phone,description,image_url,created_at")
-      .order("created_at",{ascending:false});
-
-    if(selectedCategory !== "সব"){
-      query = query.eq("category",selectedCategory);
-    }
-
-    const search = document.getElementById("search").value.trim();
-
-    if(search){
-      query = query.ilike("name","%" + search + "%");
-    }
-
-    const {data,error} = await query;
-
-    if(error){
-      container.replaceChildren();
-
-      const errorText = document.createElement("p");
-      errorText.className = "empty";
-      errorText.textContent = "পণ্য দেখানো যাচ্ছে না। ডেটাবেস সেটআপ পরীক্ষা করুন।";
-      container.appendChild(errorText);
-      console.error(error);
-      return;
-    }
-
-    container.replaceChildren();
-
-    if(!data || data.length === 0){
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "এখনো কোনো পণ্য পাওয়া যায়নি।";
-      container.appendChild(empty);
-      return;
-    }
-
-    data.forEach(product=>{
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const imageBox = document.createElement("div");
-      imageBox.className = "card-image";
-
-      if(product.image_url){
-        const image = document.createElement("img");
-        image.src = product.image_url;
-        image.alt = "পণ্যের ছবি";
-        image.loading = "lazy";
-        image.onerror = ()=>{
-          image.remove();
-          const placeholder = document.createElement("span");
-          placeholder.className = "no-image";
-          placeholder.textContent = "📦";
-          imageBox.appendChild(placeholder);
-        };
-        imageBox.appendChild(image);
-      }else{
-        const placeholder = document.createElement("span");
-        placeholder.className = "no-image";
-        placeholder.textContent = "📦";
-        imageBox.appendChild(placeholder);
-      }
-
-      const info = document.createElement("div");
-      info.className = "info";
-
-      const title = document.createElement("h3");
-      title.textContent = product.name;
-
-      const category = document.createElement("p");
-      category.className = "product-category";
-      category.textContent = product.category;
-
-      const price = document.createElement("p");
-      price.className = "price";
-      price.textContent = "৳ " + Number(product.price).toLocaleString("en-BD");
-
-      const description = document.createElement("p");
-      description.className = "description";
-      description.textContent = product.description || "বিস্তারিত তথ্যের জন্য বিক্রেতার সঙ্গে যোগাযোগ করুন।";
-
-      info.append(title,category,price,description);
-
-      const contact = document.createElement("a");
-      const safePhone = String(product.phone).replace(/[^\d+]/g,"");
-      contact.href = "tel:" + safePhone;
-      contact.className = "contact";
-      contact.textContent = "বিক্রেতার সঙ্গে যোগাযোগ";
-
-      card.append(imageBox,info,contact);
-      container.appendChild(card);
-    });
-
-  }catch(error){
-    console.error(error);
-    container.replaceChildren();
-
-    const errorText = document.createElement("p");
-    errorText.className = "empty";
-    errorText.textContent = "পণ্য লোড করতে সমস্যা হয়েছে।";
-    container.appendChild(errorText);
-  }
-}
-
-loadProducts();
-</script>
-
-</body>
-</html>
+ <h2>আপনার পণ্য বিক্রি করুন</h2>
+ <p>বিজ্ঞাপন দিতে আপনার অ্যাকাউন্টে লগইন করুন।</p>
+
+ <label>পণ্যের নাম</label>
+ <input id="productName" maxlength="100" placeholder="পণ্যের নাম">
+ <label>ক্যাটাগরি</label>
+ <select id="productCategory">
+  <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+  <option>মোবাইল</option><option>কম্পিউটার</option><option>গাড়ি</option>
+  <option>বাসা</option><option>ফ্যাশন</option><option>অন্যান্য</option>
+ </select>
+ <label>দাম (টাকা)</label>
+ <input id="productPrice" type="number" min="1" placeholder="পণ্যের দাম">
+ <label>যোগাযোগের নম্বর</label>
+ <input id="productPhone" type="tel
