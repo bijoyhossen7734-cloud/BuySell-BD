@@ -552,16 +552,29 @@ async function loginUser(){
 }
 
 /* Logout */
+/* Logout */
 async function logoutUser(){
-  const {error} = await supabaseClient.auth.signOut();
 
-  if(error){
-    document.getElementById("accountMessage").textContent = error.message;
-    return;
+  const message = document.getElementById("accountMessage");
+  message.textContent = "লগআউট হচ্ছে...";
+
+  try{
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+      throw error;
+    }
+
+    updateAuthUI(null);
+    message.textContent = "";
+    showSection("home");
+
+    await loadProducts();
+
+  }catch(error){
+    message.textContent = "লগআউট করা যায়নি: " + error.message;
+    console.error("Logout error:",error);
   }
-
-  updateAuthUI(null);
-  showSection("home");
 }
 
 /* Sell */
@@ -869,9 +882,12 @@ async function startApp(){
   }
 
   supabaseClient.auth.onAuthStateChange((event,session)=>{
-    updateAuthUI(session ? session.user : null);
+  updateAuthUI(session ? session.user : null);
+
+  setTimeout(()=>{
     loadProducts();
-  });
+  },0);
+});
 
   await loadProducts();
 }
