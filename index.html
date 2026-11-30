@@ -721,7 +721,7 @@ async function editProduct(product){
     return;
   }
 
-  const {error} = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("products")
     .update({
       name:name.trim(),
@@ -730,10 +730,17 @@ async function editProduct(product){
       description:description.trim()
     })
     .eq("id",product.id)
-    .eq("user_id",currentUser.id);
+    .eq("user_id",currentUser.id)
+    .select("id")
+    .maybeSingle();
 
   if(error){
     alert("সম্পাদনা করা যায়নি: " + error.message);
+    return;
+  }
+
+  if(!data){
+    alert("বিজ্ঞাপনটি পরিবর্তন করা যায়নি।");
     return;
   }
 
@@ -747,14 +754,21 @@ async function deleteProduct(id){
 
   if(!confirm("তুমি কি এই বিজ্ঞাপনটি মুছে ফেলতে চাও?")) return;
 
-  const {error} = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("products")
     .delete()
     .eq("id",id)
-    .eq("user_id",currentUser.id);
+    .eq("user_id",currentUser.id)
+    .select("id")
+    .maybeSingle();
 
   if(error){
     alert("মুছে ফেলা যায়নি: " + error.message);
+    return;
+  }
+
+  if(!data){
+    alert("বিজ্ঞাপনটি মুছে ফেলা যায়নি।");
     return;
   }
 
