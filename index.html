@@ -213,13 +213,67 @@ footer p{color:#d4e3d9;font-size:13px}
  <div class="panel">
   <h2 data-bn="ক্যাটাগরি" data-en="Categories">ক্যাটাগরি</h2>
   <div class="categories">
-   <button class="category active" onclick="chooseCategory('সব',this)"><span>🛍️</span><i data-bn="সব পণ্য" data-en="All">সব পণ্য</i></button>
-   <button class="category" onclick="chooseCategory('মোবাইল',this)"><span>📱</span><i data-bn="মোবাইল" data-en="Mobiles">মোবাইল</i></button>
-   <button class="category" onclick="chooseCategory('কম্পিউটার',this)"><span>💻</span><i data-bn="কম্পিউটার" data-en="Computers">কম্পিউটার</i></button>
-   <button class="category" onclick="chooseCategory('গাড়ি',this)"><span>🚗</span><i data-bn="গাড়ি" data-en="Vehicles">গাড়ি</i></button>
-   <button class="category" onclick="chooseCategory('বাসা',this)"><span>🏠</span><i data-bn="বাসা" data-en="Property">বাসা</i></button>
-   <button class="category" onclick="chooseCategory('ফ্যাশন',this)"><span>👕</span><i data-bn="ফ্যাশন" data-en="Fashion">ফ্যাশন</i></button>
-   <button class="category" onclick="chooseCategory('অন্যান্য',this)"><span>📦</span><i data-bn="অন্যান্য" data-en="Others">অন্যান্য</i></button>
+
+   <button class="category active" onclick="chooseCategory('সব',this)">
+    <span>🛍️</span><i data-bn="সব পণ্য" data-en="All">সব পণ্য</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('মোবাইল',this)">
+    <span>📱</span><i data-bn="মোবাইল ও ট্যাবলেট" data-en="Mobiles & Tablets">মোবাইল ও ট্যাবলেট</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('কম্পিউটার',this)">
+    <span>💻</span><i data-bn="কম্পিউটার ও ল্যাপটপ" data-en="Computers & Laptops">কম্পিউটার ও ল্যাপটপ</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('ইলেকট্রনিক্স',this)">
+    <span>🔌</span><i data-bn="ইলেকট্রনিক্স" data-en="Electronics">ইলেকট্রনিক্স</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('গাড়ি',this)">
+    <span>🚗</span><i data-bn="গাড়ি ও যানবাহন" data-en="Vehicles">গাড়ি ও যানবাহন</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('বাসা',this)">
+    <span>🏠</span><i data-bn="জমি ও সম্পত্তি" data-en="Property">জমি ও সম্পত্তি</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('ফ্যাশন',this)">
+    <span>👕</span><i data-bn="পোশাক ও ফ্যাশন" data-en="Fashion">পোশাক ও ফ্যাশন</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('আসবাবপত্র',this)">
+    <span>🪑</span><i data-bn="আসবাবপত্র" data-en="Furniture">আসবাবপত্র</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('গৃহস্থালি',this)">
+    <span>🏡</span><i data-bn="গৃহস্থালি সামগ্রী" data-en="Home & Household">গৃহস্থালি সামগ্রী</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('বই',this)">
+    <span>📚</span><i data-bn="বই ও শিক্ষা" data-en="Books & Education">বই ও শিক্ষা</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('গেমিং',this)">
+    <span>🎮</span><i data-bn="গেমিং" data-en="Gaming">গেমিং</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('কৃষি',this)">
+    <span>🐄</span><i data-bn="কৃষি ও পশুপাখি" data-en="Agriculture & Animals">কৃষি ও পশুপাখি</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('খেলাধুলা',this)">
+    <span>⚽</span><i data-bn="খেলাধুলা" data-en="Sports">খেলাধুলা</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('শিশু',this)">
+    <span>🧸</span><i data-bn="শিশু ও বেবি পণ্য" data-en="Baby & Kids">শিশু ও বেবি পণ্য</i>
+   </button>
+
+   <button class="category" onclick="chooseCategory('অন্যান্য',this)">
+    <span>📦</span><i data-bn="অন্যান্য" data-en="Others">অন্যান্য</i>
+   </button>
+
   </div>
  </div>
 
@@ -272,14 +326,36 @@ footer p{color:#d4e3d9;font-size:13px}
  <input id="productName" maxlength="100">
  <label data-bn="ক্যাটাগরি" data-en="Category">ক্যাটাগরি</label>
  <select id="productCategory">
-  <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-  <option value="মোবাইল">মোবাইল</option>
-  <option value="কম্পিউটার">কম্পিউটার</option>
-  <option value="গাড়ি">গাড়ি</option>
-  <option value="বাসা">বাসা</option>
-  <option value="ফ্যাশন">ফ্যাশন</option>
-  <option value="অন্যান্য">অন্যান্য</option>
- </select>
+  <option value="" data-bn="ক্যাটাগরি নির্বাচন করুন" data-en="Select category">ক্যাটাগরি নির্বাচন করুন</option>
+
+  <option value="মোবাইল" data-bn="মোবাইল ও ট্যাবলেট" data-en="Mobiles & Tablets">মোবাইল ও ট্যাবলেট</option>
+
+  <option value="কম্পিউটার" data-bn="কম্পিউটার ও ল্যাপটপ" data-en="Computers & Laptops">কম্পিউটার ও ল্যাপটপ</option>
+
+  <option value="ইলেকট্রনিক্স" data-bn="ইলেকট্রনিক্স" data-en="Electronics">ইলেকট্রনিক্স</option>
+
+  <option value="গাড়ি" data-bn="গাড়ি ও যানবাহন" data-en="Vehicles">গাড়ি ও যানবাহন</option>
+
+  <option value="বাসা" data-bn="জমি ও সম্পত্তি" data-en="Property">জমি ও সম্পত্তি</option>
+
+  <option value="ফ্যাশন" data-bn="পোশাক ও ফ্যাশন" data-en="Fashion">পোশাক ও ফ্যাশন</option>
+
+  <option value="আসবাবপত্র" data-bn="আসবাবপত্র" data-en="Furniture">আসবাবপত্র</option>
+
+  <option value="গৃহস্থালি" data-bn="গৃহস্থালি সামগ্রী" data-en="Home & Household">গৃহস্থালি সামগ্রী</option>
+
+  <option value="বই" data-bn="বই ও শিক্ষা" data-en="Books & Education">বই ও শিক্ষা</option>
+
+  <option value="গেমিং" data-bn="গেমিং" data-en="Gaming">গেমিং</option>
+
+  <option value="কৃষি" data-bn="কৃষি ও পশুপাখি" data-en="Agriculture & Animals">কৃষি ও পশুপাখি</option>
+
+  <option value="খেলাধুলা" data-bn="খেলাধুলা" data-en="Sports">খেলাধুলা</option>
+
+  <option value="শিশু" data-bn="শিশু ও বেবি পণ্য" data-en="Baby & Kids">শিশু ও বেবি পণ্য</option>
+
+  <option value="অন্যান্য" data-bn="অন্যান্য" data-en="Others">অন্যান্য</option>
+</select>
  <label data-bn="দাম (টাকা)" data-en="Price (BDT)">দাম (টাকা)</label>
  <input id="productPrice" type="number" min="1">
  <label data-bn="যোগাযোগের নম্বর" data-en="Contact number">যোগাযোগের নম্বর</label>
