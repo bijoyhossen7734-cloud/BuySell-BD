@@ -780,6 +780,7 @@ async function startApp(){
 
   supabaseClient.auth.onAuthStateChange((event,session)=>{
     updateAuthUI(session ? session.user : null);
+    loadProducts();
   });
 
   await loadProducts();
