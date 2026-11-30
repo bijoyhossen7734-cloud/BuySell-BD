@@ -586,8 +586,9 @@ function chooseCategory(category,button){
   });
   button.classList.add("active");
   loadProducts();
-}
+} 
 
+/* Load Products */
 async function loadProducts(){
   const container = document.getElementById("products");
   if(!container) return;
@@ -606,6 +607,7 @@ async function loadProducts(){
     }
 
     const search = document.getElementById("search").value.trim();
+
     if(search){
       query = query.ilike("name","%" + search + "%");
     }
@@ -661,17 +663,103 @@ async function loadProducts(){
 
       const contact = document.createElement("a");
       contact.className = "contact";
-      contact.textContent = currentLanguage === "en" ? "Contact Seller" : "বিক্রেতার সঙ্গে যোগাযোগ";
+      contact.textContent = currentLanguage === "en"
+        ? "Contact Seller"
+        : "বিক্রেতার সঙ্গে যোগাযোগ";
       contact.href = "tel:" + product.phone;
 
       card.appendChild(contact);
+
+      if(currentUser && product.user_id === currentUser.id){
+
+        const editButton = document.createElement("button");
+        editButton.className = "secondary";
+        editButton.textContent = "✏️ সম্পাদনা";
+        editButton.onclick = ()=>editProduct(product);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "secondary";
+        deleteButton.textContent = "🗑️ মুছুন";
+        deleteButton.onclick = ()=>deleteProduct(product.id);
+
+        card.append(editButton,deleteButton);
+      }
+
       container.appendChild(card);
     });
+
   }catch(error){
     container.innerHTML =
       '<p class="empty">পণ্য লোড করা যায়নি। আবার চেষ্টা করুন।</p>';
     console.error(error);
   }
+}
+
+
+/* Edit Product */
+async function editProduct(product){
+
+  const name = prompt("পণ্যের নাম:",product.name);
+  if(name === null) return;
+
+  const price = prompt("পণ্যের দাম:",product.price);
+  if(price === null) return;
+
+  const phone = prompt("মোবাইল নম্বর:",product.phone);
+  if(phone === null) return;
+
+  const description = prompt("বিবরণ:",product.description || "");
+  if(description === null) return;
+
+  if(!name.trim() || !price.trim() || !phone.trim()){
+    alert("নাম, দাম ও মোবাইল নম্বর দিতে হবে।");
+    return;
+  }
+
+  if(!Number.isFinite(Number(price)) || Number(price) <= 0){
+    alert("সঠিক দাম লিখুন।");
+    return;
+  }
+
+  const {error} = await supabaseClient
+    .from("products")
+    .update({
+      name:name.trim(),
+      price:Number(price),
+      phone:phone.trim(),
+      description:description.trim()
+    })
+    .eq("id",product.id)
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    alert("সম্পাদনা করা যায়নি: " + error.message);
+    return;
+  }
+
+  alert("বিজ্ঞাপন আপডেট হয়েছে!");
+  await loadProducts();
+}
+
+
+/* Delete Product */
+async function deleteProduct(id){
+
+  if(!confirm("তুমি কি এই বিজ্ঞাপনটি মুছে ফেলতে চাও?")) return;
+
+  const {error} = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    alert("মুছে ফেলা যায়নি: " + error.message);
+    return;
+  }
+
+  alert("বিজ্ঞাপন মুছে ফেলা হয়েছে!");
+  await loadProducts();
 }
 
 /* Start application */
